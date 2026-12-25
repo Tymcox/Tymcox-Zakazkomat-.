@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequestPost as leadPost } from "../functions/api/lead.js";
 import { onRequestPost as partnerPost } from "../functions/api/partner.js";
+import { onRequest as adminRequest } from "../functions/api/admin/leads.js";
 
 function fakeDb({recent=0}={}) {
   const calls=[];
@@ -27,3 +28,33 @@ test("both endpoints: unavailable database returns 503",async()=>{const a=await 
 
 test("lead: intake is disabled by default before legal launch",async()=>{const DB=fakeDb();const res=await leadPost({request:req("/api/lead",lead),env:{DB}});assert.equal(res.status,503);assert.equal(DB.calls.length,0);});
 test("partner: intake is disabled by default before legal launch",async()=>{const DB=fakeDb();const res=await partnerPost({request:req("/api/partner",partner),env:{DB}});assert.equal(res.status,503);assert.equal(DB.calls.length,0);});
+
+test("lead: malformed JSON is rejected with 400 when intake is enabled",async()=>{
+  const request=new Request("https://test.local/api/lead",{method:"POST",headers:{"content-type":"application/json"},body:"{"});
+  const res=await leadPost({request,env:{DB:fakeDb(),INTAKE_ENABLED:"true"}});
+  assert.equal(res.status,400);
+});
+
+test("partner: malformed JSON is rejected with 400 when intake is enabled",async()=>{
+  const request=new Request("https://test.local/api/partner",{method:"POST",headers:{"content-type":"application/json"},body:"{"});
+  const res=await partnerPost({request,env:{DB:fakeDb(),INTAKE_ENABLED:"true"}});
+  assert.equal(res.status,400);
+});
+
+test("admin: missing token is rejected before database access",async()=>{
+  const request=new Request("https://test.local/api/admin/leads");
+  const res=await adminRequest({request,env:{DB:fakeDb()}});
+  assert.equal(res.status,401);
+});
+
+test("admin: incorrect token is rejected before database access",async()=>{
+  const request=new Request("https://test.local/api/admin/leads",{headers:{Authorization:"Bearer wrong-token"}});
+  const res=await adminRequest({request,env:{DB:fakeDb(),ADMIN_TOKEN:"correct-token"}});
+  assert.equal(res.status,401);
+});
+
+test("admin: invalid status update is rejected",async()=>{
+  const request=new Request("https://test.local/api/admin/leads",{method:"PATCH",headers:{Authorization:"Bearer test-token","content-type":"application/json"},body:JSON.stringify({id:1,status:"delete-all",type:"lead"})});
+  const res=await adminRequest({request,env:{DB:fakeDb(),ADMIN_TOKEN:"test-token"}});
+  assert.equal(res.status,400);
+});
