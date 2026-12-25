@@ -71,8 +71,8 @@ Administrace musí zůstat přístupná pouze oprávněnému správci. Tajný to
 - [ ] Otestovat chybné vstupy, spamovou ochranu a omezení četnosti.
 - [ ] Ověřit mobilní zobrazení a českou diakritiku.
 - [ ] Ověřit, že se osobní údaje nezobrazují veřejně ani nepředávají firmám bez odpovídajícího právního základu a jasného informování uživatele.
-- [ ] Doplnit skutečné identifikační údaje provozovatele, kontaktní údaje, dobu uchování a finální informace o ochraně osobních údajů.
-- [ ] Ověřit zálohování a postup obnovy.
+- [x] Provozovatel potvrdil identifikační údaje a stanovil maximální dobu uchování osobních údajů na jeden rok. [ ] Dokončit finální informační text a technicky ověřit automatický výmaz.
+- [ ] Ověřit zálohování, postup obnovy a mazání dat ze záloh v limitu maximálně jednoho roku.
 - [ ] Rozhodnout, zda bude spuštění nejprve neveřejný pilot s omezeným počtem firem.
 
 ## 5. Co podle README ještě není hotové
