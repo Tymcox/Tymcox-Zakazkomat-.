@@ -21,9 +21,9 @@ Provozovatel dne 25. 12. 2026 potvrdil, že aktuální zápis v živnostenském 
 
 ## 2. Jaký je současný stav webu
 
-Veřejné formuláře pro zákaznické poptávky a registrace realizačních firem jsou v současnosti vypnuté. Web přes ně nyní nepřijímá ani neukládá údaje z formulářů a poptávky nepředává realizačním firmám.
+Veřejné formuláře pro zákaznické poptávky a registrace realizačních firem jsou v současnosti vypnuté. Kontrola produkční konfigurace Cloudflare Pages dne 25. 12. 2026 potvrdila, že v produkčním prostředí není nastavena proměnná `INTAKE_ENABLED=true`; formuláře proto nemohou přijímat poptávky ani registrace. Projekt má připojenou databázi D1 `zakazkomat-eu`. V databázi jsou tabulky `leads` a `partner_applications`, při kontrole obě obsahovaly nula záznamů. Zákaznické poptávky se nyní nepředávají realizačním firmám.
 
-Při samotné návštěvě webu však může poskytovatel hostingu a infrastruktury zpracovávat technické údaje nezbytné pro doručení stránky, bezpečnost a provoz služby, například IP adresu, čas požadavku, požadovanou URL, informace o prohlížeči a technické záznamy. **[OVĚŘIT přesný rozsah, účely, dobu uchování a role Cloudflare podle skutečné konfigurace a smluvních podmínek.]**
+Při samotné návštěvě webu může poskytovatel hostingu a infrastruktury zpracovávat technické údaje nezbytné pro doručení stránky, bezpečnost a provoz služby, například IP adresu, čas požadavku, požadovanou URL a technické údaje o prohlížeči. Cloudflare Pages Functions poskytují živé logy, které se podle aktuální dokumentace standardně neukládají jako trvalá historie. V účtu nebyla nalezena žádná aktivní úloha Logpush. To však samo o sobě neurčuje všechny retenční lhůty provozních metadat, bezpečnostních systémů a administrátorských auditních záznamů Cloudflare. **[PŘED ZVEŘEJNĚNÍM právně posoudit role správce a zpracovatele a ověřit účinné smluvní podmínky účtu.]**
 
 ## 3. Jaké údaje se budou zpracovávat po případném zapnutí formulářů
 
@@ -61,7 +61,10 @@ Plánovaná pole:
 
 ## 4. Příjemci a zpracovatelé
 
-- **Cloudflare** – webhosting, infrastruktura Cloudflare Pages / Functions a databázová služba D1. Přesná role, smluvní dokumentace, subdodavatelé, umístění dat a případné mezinárodní přenosy: **[OVĚŘIT podle aktivního účtu, DPA a nastavení služeb]**.
+- **Cloudflare** – webhosting, infrastruktura Cloudflare Pages / Functions a databázová služba D1. V produkční konfiguraci je připojena databáze `zakazkomat-eu` s jurisdikcí `eu`; při kontrolním dotazu byla obsloužena v regionu EEUR. Jurisdikce D1 omezuje umístění databáze, nikoli automaticky veškerá síťová metadata či další zpracování Cloudflare. Nastavení Cloudflare Pages Web Analytics je prázdné a v účtu nebyla nalezena aktivní úloha Logpush. Přesná role Cloudflare, účinnost DPA pro tento účet, aktuální subdodavatelé a případné mezinárodní přenosy: **[PŘED ZVEŘEJNĚNÍM OVĚŘIT v účtu, smluvní dokumentaci a aktuálním seznamu subdodavatelů]**. Zdroje: https://developers.cloudflare.com/d1/configuration/data-location/ a https://developers.cloudflare.com/pages/functions/debugging-and-logging/.
+
+
+
 - **Vybraná realizační firma** – může obdržet údaje zákazníka pouze tehdy, až bude tato funkce skutečně zavedena, zákazník bude předem jasně informován o příjemci nebo kategorii příjemců a bude existovat odpovídající právní základ. V současném režimu se žádné zákaznické poptávky firmám nepředávají.
 - Další příjemci: **[DOPLNIT pouze skutečně používané e-mailové, analytické, bezpečnostní nebo jiné služby. Pokud nejsou, výslovně uvést, že nejsou využívány.]**
 
@@ -112,7 +115,7 @@ V aktuální verzi projektu není zavedeno rozhodování s právními nebo obdob
 
 ## 10. Cookies a podobné technologie
 
-**[OVĚŘIT technickým auditem webu.]** Před zveřejněním uvést, zda web používá pouze technicky nezbytné cookies, nebo také analytické, marketingové či jiné technologie. Pokud se používají nepovinné cookies, musí být vyřešeno odpovídající informování a získání souhlasu před jejich aktivací. Nepoužívané cookies ani analytické nástroje v textu nevymýšlet.
+Kontrola konfigurace Cloudflare Pages dne 25. 12. 2026 potvrdila, že pro projekt není nastaven Cloudflare Web Analytics. Kontrola zdrojového HTML rovněž neukázala vložené externí analytické ani reklamní skripty. To však není úplný audit všech cookies, úložišť prohlížeče, bezpečnostních mechanismů poskytovatele ani případných technologií aktivovaných na síťové vrstvě. **[PŘED ZVEŘEJNĚNÍM provést test cookies a úložišť v čistém prohlížeči a ověřit, zda Cloudflare pro tento hostname nasazuje bezpečnostní cookies.]** Nepovinné analytické nebo marketingové technologie nejsou v současné konfiguraci zapnuté; při jejich budoucím zavedení je nutné předem vyřešit odpovídající informování a souhlas.
 
 ## 11. Zabezpečení
 
