@@ -19,7 +19,7 @@ export async function onRequestPost({request,env}){
  if(!company||!contact||!email||!phone||!trade||!regions||d.privacy_ack!=="yes")return json({error:"Vyplňte prosím všechna povinná pole a potvrďte seznámení s informacemi o zpracování údajů."},400);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Zkontrolujte e-mailovou adresu."},400);
  try{
-  await env.DB.batch([env.DB.prepare("DELETE FROM leads WHERE updated_at <= datetime('now','-365 days')"),env.DB.prepare("DELETE FROM partner_applications WHERE created_at <= datetime('now','-365 days')")]);
+  await env.DB.batch([env.DB.prepare("DELETE FROM leads WHERE updated_at <= datetime('now','-365 days')"),env.DB.prepare("DELETE FROM partner_applications WHERE updated_at <= datetime('now','-365 days')")]);
   const ipHash=await hash(request.headers.get("CF-Connecting-IP")||"unknown");
   const recent=await env.DB.prepare("SELECT COUNT(*) AS n FROM partner_applications WHERE ip_hash=? AND created_at > datetime('now','-10 minutes')").bind(ipHash).first();
   if((recent?.n||0)>=5)return json({error:"Bylo odesláno příliš mnoho registrací. Zkuste to za chvíli."},429);
