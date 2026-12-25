@@ -73,16 +73,16 @@ Osobní údaje se nesmějí předávat neurčenému okruhu firem ani zveřejňov
 
 ## 6. Doba uchování a výmaz
 
-Konkrétní lhůty musí být stanoveny podle reálného provozu, právních nároků a možností databáze. Před spuštěním doplnit a technicky zajistit alespoň:
+Provozovatel dne 25. 12. 2026 stanovil maximální dobu uchování na **jeden rok**. Návrh proto nesmí připustit běžné uchování osobních údajů déle než 12 měsíců. Lhůta se počítá od poslední relevantní aktivity, případně od uzavření či zamítnutí záznamu podle kategorie. Pokud zvláštní právní předpis vyžaduje delší uchování konkrétního dokumentu, musí být takový dokument oddělen, omezen na zákonný účel a tato výjimka musí být výslovně popsána. Před spuštěním je nutné lhůty technicky zajistit a ověřit:
 
 | Kategorie | Navržená lhůta | Stav |
 |---|---:|---|
-| Nevyřízené zákaznické poptávky | **[DOPLNIT]** | Neschváleno |
-| Uzavřené / odmítnuté poptávky | **[DOPLNIT]** | Neschváleno |
-| Žádosti firem, které nebyly přijaty | **[DOPLNIT]** | Neschváleno |
-| Aktivní partnerské profily | **[DOPLNIT]** | Neschváleno |
-| Bezpečnostní a provozní logy | **[DOPLNIT podle Cloudflare]** | Neschváleno |
-| Zálohy | **[DOPLNIT podle skutečné politiky záloh]** | Neschváleno |
+| Nevyřízené zákaznické poptávky | **Nejvýše 12 měsíců od poslední aktivity** | Provozovatel schválil maximální dobu 1 rok; zavést automatický výmaz/anonymizaci |
+| Uzavřené / odmítnuté poptávky | **Nejvýše 12 měsíců od uzavření** | Provozovatel schválil maximální dobu 1 rok; zavést automatický výmaz/anonymizaci |
+| Žádosti firem, které nebyly přijaty | **Nejvýše 12 měsíců od zamítnutí / poslední komunikace** | Provozovatel schválil maximální dobu 1 rok; zavést automatický výmaz/anonymizaci |
+| Aktivní partnerské profily | **Nejvýše 12 měsíců od posledního potvrzení zájmu / aktivity; poté výmaz nebo nové potvrzení** | Provozovatel schválil maximální dobu 1 rok |
+| Bezpečnostní a provozní logy | **Nejvýše 12 měsíců, pokud poskytovatel umožňuje jejich řízení; skutečné lhůty ověřit** | Limit provozovatele; technická možnost a poskytovatelova retenční pravidla se musí ověřit |
+| Zálohy | **Nejvýše 12 měsíců; výmaz v cyklu záloh ověřit** | Limit provozovatele; ověřit skutečnou politiku záloh |
 
 Po uplynutí lhůty se údaje vymažou nebo anonymizují, pokud jejich další uchování nevyžaduje právní předpis nebo není nezbytné pro určení, výkon či obhajobu právních nároků. Samotná existence záznamu v databázi není důvodem k neomezenému uchování.
 
@@ -132,7 +132,7 @@ Tento text bude aktualizován, pokud se změní účely, právní základy, př�
 - [ ] Potvrdit právní základ pro zákaznické poptávky a registrace firem.
 - [ ] Rozhodnout, zda a jak se budou poptávky předávat vybraným firmám; upravit formulář a informování před předáním.
 - [ ] Ověřit Cloudflare DPA, subdodavatele, umístění zpracování a mechanismus případných přenosů mimo EHP.
-- [ ] Stanovit a technicky provést retenční lhůty pro databázi, logy a zálohy.
+- [x] Provozovatel stanovil maximální dobu uchování jeden rok; [ ] ověřit a zavést automatický výmaz/anonymizaci v databázi, logách a zálohách.
 - [ ] Provést audit cookies a externích skriptů.
 - [ ] Připravit postup pro žádosti subjektů údajů, výmaz a bezpečnostní incidenty.
 - [ ] Zkontrolovat veřejnou verzi právníkem.
