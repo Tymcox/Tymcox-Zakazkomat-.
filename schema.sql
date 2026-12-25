@@ -28,5 +28,9 @@ CREATE TABLE IF NOT EXISTS partner_applications (
  privacy_notice_ack INTEGER NOT NULL DEFAULT 0 CHECK(privacy_notice_ack IN (0,1)),
  ip_hash TEXT NOT NULL DEFAULT '',
  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+ updated_at TEXT NOT NULL DEFAULT (datetime('now')),
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected'))
 );
+
+CREATE INDEX IF NOT EXISTS idx_partner_updated_at ON partner_applications(updated_at);
+CREATE INDEX IF NOT EXISTS idx_partner_status ON partner_applications(status);
