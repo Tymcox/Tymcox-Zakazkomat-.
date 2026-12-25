@@ -58,3 +58,29 @@ test("admin: invalid status update is rejected",async()=>{
   const res=await adminRequest({request,env:{DB:fakeDb(),ADMIN_TOKEN:"test-token"}});
   assert.equal(res.status,400);
 });
+
+test("lead: non-JSON content type is rejected",async()=>{
+  const request=new Request("https://test.local/api/lead",{method:"POST",headers:{"content-type":"text/plain"},body:"{}"});
+  const res=await leadPost({request,env:{DB:fakeDb(),INTAKE_ENABLED:"true"}});
+  assert.equal(res.status,415);
+});
+
+test("partner: oversized request is rejected",async()=>{
+  const request=new Request("https://test.local/api/partner",{method:"POST",headers:{"content-type":"application/json","content-length":"20000"},body:"{}"});
+  const res=await partnerPost({request,env:{DB:fakeDb(),INTAKE_ENABLED:"true"}});
+  assert.equal(res.status,413);
+});
+
+test("admin: PATCH requires JSON content type",async()=>{
+  const request=new Request("https://test.local/api/admin/leads",{method:"PATCH",headers:{"Authorization":"Bearer test-token","content-type":"text/plain"},body:"{}"});
+  const res=await adminRequest({request,env:{DB:fakeDb(),ADMIN_TOKEN:"test-token"}});
+  assert.equal(res.status,415);
+});
+
+test("admin: database failures return controlled 500",async()=>{
+  const DB={prepare(){return {all:async()=>{throw new Error("private database detail")}}}};
+  const request=new Request("https://test.local/api/admin/leads",{headers:{"Authorization":"Bearer test-token"}});
+  const res=await adminRequest({request,env:{DB,ADMIN_TOKEN:"test-token"}});
+  assert.equal(res.status,500);
+  assert.doesNotMatch(await res.text(),/private database detail/);
+});
