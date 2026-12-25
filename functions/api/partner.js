@@ -2,6 +2,7 @@ const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:
 const clean=(v,max)=>String(v??"").trim().slice(0,max);
 async function hash(value){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 export async function onRequestPost({request,env}){
+ if(env.INTAKE_ENABLED!=="true")return json({error:"Příjem formulářů je dočasně pozastaven do dokončení právních a identifikačních údajů provozovatele."},503);
  if(!env.DB)return json({error:"Databáze zatím není připojena."},503);
  let d;try{d=await request.json()}catch{return json({error:"Neplatný požadavek."},400)}
  if(clean(d.website,200))return json({ok:true});
