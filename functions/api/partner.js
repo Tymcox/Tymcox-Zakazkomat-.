@@ -1,10 +1,19 @@
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 const clean=(v,max)=>String(v??"").trim().slice(0,max);
 async function hash(value){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function readJson(request,maxBytes=16384){
+ const type=(request.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
+ if(type!=="application/json")return {error:"Očekáván je požadavek ve formátu JSON.",status:415};
+ if(Number(request.headers.get("content-length")||0)>maxBytes)return {error:"Požadavek je příliš velký.",status:413};
+ let raw;try{raw=await request.text()}catch{return {error:"Požadavek se nepodařilo přečíst.",status:400}}
+ if(new TextEncoder().encode(raw).byteLength>maxBytes)return {error:"Požadavek je příliš velký.",status:413};
+ try{return {data:JSON.parse(raw)}}catch{return {error:"Neplatný požadavek.",status:400}}
+}
 export async function onRequestPost({request,env}){
  if(env.INTAKE_ENABLED!=="true")return json({error:"Příjem formulářů je dočasně pozastaven do dokončení právních a identifikačních údajů provozovatele."},503);
  if(!env.DB)return json({error:"Databáze zatím není připojena."},503);
- let d;try{d=await request.json()}catch{return json({error:"Neplatný požadavek."},400)}
+ const parsed=await readJson(request);if(parsed.error)return json({error:parsed.error},parsed.status);const d=parsed.data;
+ if(!d||typeof d!=="object"||Array.isArray(d))return json({error:"Neplatný požadavek."},400);
  if(clean(d.website,200))return json({ok:true});
  const company=clean(d.company,160),contact=clean(d.contact,120),email=clean(d.email,254).toLowerCase(),phone=clean(d.phone,40),trade=clean(d.trade,160),regions=clean(d.regions,300),note=clean(d.note,2000);
  if(!company||!contact||!email||!phone||!trade||!regions||d.privacy_ack!=="yes")return json({error:"Vyplňte prosím všechna povinná pole a potvrďte seznámení s informacemi o zpracování údajů."},400);
