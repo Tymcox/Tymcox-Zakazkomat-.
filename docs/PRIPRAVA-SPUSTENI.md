@@ -1,6 +1,6 @@
 # Zakázkomat – příprava spuštění
 
-Tento dokument připravuje obsah a kontrolní postup pro spuštění. Neprovádí změny databáze ani Cloudflare nastavení.
+Tento dokument připravuje obsah a kontrolní postup pro spuštění a eviduje aktuální produkční konfiguraci.
 
 ## 1. Text pro registraci řemeslníka
 
@@ -60,8 +60,10 @@ Administrace musí zůstat přístupná pouze oprávněnému správci. Tajný to
 ## 4. Kontrola před veřejným spuštěním
 
 - [ ] Ověřit, že Pages projekt používá správný repozitář a větev `main`.
-- [ ] Ověřit D1 binding o názvu `DB` v Production i Preview.
-- [ ] Ověřit, že databáze obsahuje správné schéma a případné migrace; před změnou vytvořit zálohu.
+- [x] D1 binding `DB` v Production i Preview byl přepojen na databázi `zakazkomat-eu` s jurisdikcí `eu` (UUID `017ef746-7bfc-4870-badd-a91b60140b7c`).
+- [x] Nová EU databáze obsahuje tabulky `leads` a `partner_applications` a potřebné indexy; obě tabulky byly ověřeny jako prázdné.
+- [x] Původní databáze `zakazkomat` (UUID `5dc7a5e6-6dab-4abc-9e53-9b9cad46dde9`, jurisdikce bez omezení) zůstává zachována jako záloha pro návrat.
+- [x] Schéma nové EU databáze bylo vytvořeno a ověřeno přes D1 API.
 - [ ] Nastavit `ADMIN_TOKEN` jako Cloudflare secret, nikoli jako veřejnou proměnnou.
 - [ ] Ověřit `/api/health` v produkci.
 - [ ] Odeslat testovací poptávku a ověřit její uložení v administraci.
@@ -81,7 +83,7 @@ Administrace musí zůstat přístupná pouze oprávněnému správci. Tajný to
 
 ## 6. Doporučené pořadí
 
-1. Opravit a ověřit D1 binding a produkční health check.
+1. Ověřit nasazení nového D1 bindingu a produkční health check.
 2. Otestovat poptávku, registraci a administraci.
 3. Doplnit provozní a právní údaje.
 4. Spustit malý pilot.
