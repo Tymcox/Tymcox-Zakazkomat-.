@@ -1,20 +1,40 @@
 # ZAKÁZKOMAT
 Cloudflare Pages + Pages Functions + D1.
 
-## Nasazení (bez placených služeb na začátku)
-1. V Cloudflare Pages připojte repozitář `Tymcox/Tymcox-Zakazkomat-.`, branch `main`, framework preset **None**, build command prázdný a output directory `/`.
-2. V Cloudflare vytvořte D1 databázi s názvem `zakazkomat`.
-3. Pages → Settings → Functions → D1 database bindings: binding name **DB**, vyberte databázi `zakazkomat`. Nastavte pro Production i Preview.
-4. V D1 Console spusťte celý soubor `schema.sql`. Pokud už databáze existuje, spusťte místo toho jednorázově `migrations/0002_partner_privacy.sql`.
-5. Pages → Settings → Variables and Secrets: přidejte secret `ADMIN_TOKEN` (dlouhý náhodný token, alespoň 32 znaků).
-6. Po novém deployi ověřte `/api/health`, testovací poptávku, registraci firmy a `/admin.html`.
+## Aktuální stav
+Projekt je nasazený na Cloudflare Pages. Databázové připojení a chráněná administrace byly ověřeny. Veřejný příjem poptávek a registrací je záměrně vypnutý, dokud nejsou dokončeny identifikační a právní informace správce.
 
-## Hotové
-- Responzivní český web a veřejný formulář poptávky.
-- Poptávky ukládané do D1, serverová validace, honeypot, hash IP a omezení četnosti.
-- Formulář registrace firem s potvrzením seznámení s informacemi o ochraně údajů, ukládání žádostí do D1 a omezení spamu.
-- Administrace chráněná tajným tokenem: přehled poptávek/registrací a změna stavu poptávky.
-- Kontrolní endpoint `/api/health`.
+- Web: https://tymcox-zakazkomat.pages.dev
+- Administrace: https://tymcox-zakazkomat.pages.dev/admin.html
+- Kontrola služby: /api/health
+- Ve výchozím stavu endpointy /api/lead a /api/partner vracejí HTTP 503.
+- Administrace vyžaduje tajný token ADMIN_TOKEN; bez něj vrací HTTP 401.
 
-## Před ostrým spuštěním
-Doplňte úplné identifikační údaje správce, sídlo, dobu uchování a nechte právně zkontrolovat informace o zpracování osobních údajů. E-mailové notifikace a ověřování firem nejsou aktivní, dokud nebude nakonfigurována transakční e-mailová služba. Kontakty zákazníků se automaticky nepředávají třetím stranám.
+## Technická architektura
+- Statický responzivní web v češtině.
+- Cloudflare Pages Functions pro API.
+- Cloudflare D1 pro poptávky a registrace firem.
+- Administrace s přístupovým tokenem, přehledem záznamů a změnou stavů.
+- Interní návrhy vhodných firem podle oboru a lokality. Návrhy nejsou automatickým předáním poptávky.
+- Serverová validace vstupů, honeypot a omezení četnosti.
+- GitHub Actions kontroluje syntaxi funkcí, API testy a databázové schéma.
+
+## Bezpečné spuštění
+Veřejný příjem formulářů nezapínejte, dokud nejsou ověřeny skutečné identifikační údaje provozovatele a zveřejněny úplné informace o zpracování osobních údajů podle GDPR. Samotné IČO bez potvrzení aktuálního stavu a sídla není dostačující.
+
+Po splnění právních a provozních podmínek lze v Cloudflare Pages nastavit proměnnou `INTAKE_ENABLED=true` pro Production. Do té doby ji nenastavujte. `ADMIN_TOKEN` musí zůstat uložený jako secret a nikdy nesmí být součástí veřejného HTML nebo repozitáře.
+
+## Co ještě není součástí dokončeného MVP
+- Automatické e-mailové notifikace a rozesílání poptávek.
+- Automatické ověřování firem v registrech.
+- Automatické předávání osobních údajů zákazníka třetím stranám.
+- Právně schválené podmínky služby, úplné informace správce a retenční pravidla.
+
+## Lokální validace
+```bash
+find functions -name '*.js' -print0 | xargs -0 -n1 node --check
+node --experimental-default-type=module --test tests/api-validation.test.js
+```
+
+## Rozpočtové pravidlo
+Nepřidávat placené služby ani tarify bez výslovného rozhodnutí provozovatele. Nejdříve využít bezplatné možnosti a ověřit jejich aktuální limity.
