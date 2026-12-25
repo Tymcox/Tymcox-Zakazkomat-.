@@ -19,8 +19,8 @@ export async function onRequestPost({request,env}){
  if(!name||!phone||!email||!place||!category||!description||d.consent!=="yes")return json({error:"Vyplňte prosím všechna povinná pole a potvrďte souhlas."},400);
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json({error:"Zkontrolujte e-mailovou adresu."},400);
  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
-  await env.DB.batch([env.DB.prepare("DELETE FROM leads WHERE updated_at <= datetime('now','-365 days')"),env.DB.prepare("DELETE FROM partner_applications WHERE created_at <= datetime('now','-365 days')")]);
  try{
+  await env.DB.batch([env.DB.prepare("DELETE FROM leads WHERE updated_at <= datetime('now','-365 days')"),env.DB.prepare("DELETE FROM partner_applications WHERE created_at <= datetime('now','-365 days')")]);
   const recent=await env.DB.prepare("SELECT COUNT(*) AS n FROM leads WHERE ip_hash=? AND created_at > datetime('now','-10 minutes')").bind(await hash(ip)).first();
   if((recent?.n||0)>=5)return json({error:"Bylo odesláno příliš mnoho poptávek. Zkuste to za chvíli."},429);
   const result=await env.DB.prepare("INSERT INTO leads (name,phone,email,place,category,description,consent,ip_hash,status) VALUES (?,?,?,?,?,?,1,?,'new')").bind(name,phone,email,place,category,description,await hash(ip)).run();
