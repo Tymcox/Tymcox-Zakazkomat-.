@@ -12,12 +12,12 @@
 Správcem osobních údajů je osoba, která určuje účely a prostředky jejich zpracování.
 
 - Jméno: **Jan Šafrata** – provozovatel výslovně potvrdil, že jde o jeho údaje; právní forma podnikání musí být ještě doložena podle skutečného zápisu.
-- IČO: **11771283** – provozovatel jej potvrdil; nezávislá kontrola aktuálního stavu v ARES / živnostenském rejstříku zatím není doložena.
-- Sídlo / místo podnikání: **Bělehradská 858/23, 120 00 Praha 2, Vinohrady** – provozovatel tuto přesnou adresu výslovně potvrdil jako definitivní údaj pro projekt; nezávislý výpis z veřejného rejstříku nebyl získán.
+- IČO: **11771283** – provozovatel potvrdil, že aktuální zápis v živnostenském rejstříku osobně ověřil a údaje jsou v pořádku.
+- Sídlo / místo podnikání: **Bělehradská 858/23, 120 00 Praha 2, Vinohrady** – provozovatel tuto přesnou adresu výslovně potvrdil a následně potvrdil, že ověřil aktuální zápis v živnostenském rejstříku.
 - Kontaktní e-mail: **safry.jan@gmail.com** – provozovatel výslovně potvrdil použití pro GDPR a žádosti subjektů údajů.
 - Telefon pro žádosti subjektů údajů: **[DOPLNIT, pokud má být používán]**
 
-Potvrzení provozovatele je zaznamenáno. Nezávislé ověření veřejného rejstříku a určení přesné právní formy zůstávají otevřené; návrh proto zatím není konečnou veřejnou informací správce.
+Provozovatel dne 25. 12. 2026 potvrdil, že aktuální zápis v živnostenském rejstříku ověřil a údaje jsou v pořádku. Přesnou právní formu je nutné převzít doslova z tohoto zápisu před zveřejněním finální identifikace správce.
 
 ## 2. Jaký je současný stav webu
 
@@ -69,7 +69,7 @@ Osobní údaje se nesmějí předávat neurčenému okruhu firem ani zveřejňov
 
 ## 5. Předávání mimo Evropský hospodářský prostor
 
-**[OVĚŘIT]** Zjistit, zda Cloudflare nebo jiný skutečně používaný poskytovatel zpracovává údaje mimo EHP, v jakých zemích a na základě jakého mechanismu podle kapitoly V GDPR (například rozhodnutí o odpovídající ochraně nebo standardní smluvní doložky). Do ověření neslibovat, že k předávání mimo EHP nedochází.
+**[OVĚŘIT]** Veřejný Cloudflare DPA v aktuální verzi uvádí, že při relevantních omezených přenosech z EHP mohou být použity standardní smluvní doložky EU a že Cloudflare uvádí také certifikaci EU–US Data Privacy Framework. To samo o sobě nepotvrzuje konkrétní konfiguraci účtu, rozsah služeb, subdodavatele ani skutečné přenosy u Zakázkomatu. Před zveřejněním ověřit, že DPA je součástí smluvního vztahu účtu, a zkontrolovat aktuální seznam subdodavatelů a nastavení služeb. Do té doby neslibovat, že k předávání mimo EHP nedochází. Zdroj: https://www.cloudflare.com/cloudflare-customer-dpa/ a https://www.cloudflare.com/trust-hub/gdpr/.
 
 ## 6. Doba uchování a výmaz
 
@@ -126,8 +126,8 @@ Tento text bude aktualizován, pokud se změní účely, právní základy, př�
 
 # Kontrolní seznam před zveřejněním
 
-- [ ] Ověřit totožnost správce, právní formu, IČO a aktuální sídlo / místo podnikání.
-- [ ] Potvrdit kontaktní e-mail pro GDPR žádosti.
+- [x] Provozovatel potvrdil, že aktuální zápis v živnostenském rejstříku podle IČO ověřil a údaje jsou v pořádku; před zveřejněním opsat přesnou právní formu ze zápisu.
+- [x] Provozovatel potvrdil kontaktní e-mail safry.jan@gmail.com pro GDPR žádosti.
 - [ ] Zmapovat přesné údaje zpracovávané při návštěvě webu a v každém formuláři.
 - [ ] Potvrdit právní základ pro zákaznické poptávky a registrace firem.
 - [ ] Rozhodnout, zda a jak se budou poptávky předávat vybraným firmám; upravit formulář a informování před předáním.
