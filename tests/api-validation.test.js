@@ -8,6 +8,7 @@ function fakeDb({recent=0}={}) {
   const calls=[];
   const db={
     calls,
+    async batch(statements){calls.push({kind:"batch",count:statements.length});return {success:true};},
     prepare(sql){const q={sql,params:[],bind(...params){this.params=params;return this;},async first(){calls.push({kind:"first",sql:this.sql,params:this.params});return {n:recent};},async run(){calls.push({kind:"run",sql:this.sql,params:this.params});return {meta:{last_row_id:42}};}};return q;}
   };
   return db;
