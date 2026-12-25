@@ -3,7 +3,7 @@
 > **Stav: INTERNÍ NÁVRH. NENÍ URČEN K PUBLIKACI ANI K ZAPNUTÍ FORMULÁŘŮ.**
 > Před zveřejněním je nutné vyplnit všechna pole označená **[DOPLNIT / OVĚŘIT]**, ověřit skutečné smluvní a technické nastavení Cloudflare a nechat text zkontrolovat právníkem. Tento dokument není právním stanoviskem.
 
-**Verze návrhu:** 25. 12. 2026  
+**Verze návrhu:** 25. 12. 2026, revize po potvrzení provozovatelem  
 **Provozovatel webu:** ZAKÁZKOMAT  
 **Web:** https://tymcox-zakazkomat.pages.dev/
 
@@ -11,13 +11,13 @@
 
 Správcem osobních údajů je osoba, která určuje účely a prostředky jejich zpracování.
 
-- Jméno / obchodní firma: **Jan Šafrata** – údaj převzatý z dosavadních podkladů, **[OVĚŘIT totožnost a správnou právní formu]**
-- IČO: **11771283** – **[OVĚŘIT správnost a aktuální stav v ARES / živnostenském rejstříku]**
-- Sídlo / místo podnikání: **Bělehradská 858/23, 120 00 Praha 2** – údaj z dosavadní webové stránky, **[OVĚŘIT aktuálnost a správnost]**
-- Kontaktní e-mail: **safry.jan@gmail.com** – **[POTVRDIT, že jde o kontaktní adresu správce pro GDPR]**
+- Jméno: **Jan Šafrata** – provozovatel výslovně potvrdil, že jde o jeho údaje; právní forma podnikání musí být ještě doložena podle skutečného zápisu.
+- IČO: **11771283** – provozovatel jej potvrdil; nezávislá kontrola aktuálního stavu v ARES / živnostenském rejstříku zatím není doložena.
+- Sídlo / místo podnikání: **Bělehradská 858/23, 120 00 Praha 2, Vinohrady** – provozovatel tuto přesnou adresu výslovně potvrdil jako definitivní údaj pro projekt; nezávislý výpis z veřejného rejstříku nebyl získán.
+- Kontaktní e-mail: **safry.jan@gmail.com** – provozovatel výslovně potvrdil použití pro GDPR a žádosti subjektů údajů.
 - Telefon pro žádosti subjektů údajů: **[DOPLNIT, pokud má být používán]**
 
-Dokud nejsou identifikační údaje ověřeny, nesmí být tento návrh vydáván za konečné veřejné informace správce.
+Potvrzení provozovatele je zaznamenáno. Nezávislé ověření veřejného rejstříku a určení přesné právní formy zůstávají otevřené; návrh proto zatím není konečnou veřejnou informací správce.
 
 ## 2. Jaký je současný stav webu
 
