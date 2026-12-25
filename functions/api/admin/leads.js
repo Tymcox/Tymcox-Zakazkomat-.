@@ -12,6 +12,7 @@ export async function onRequest({request,env}){
  if(!env.DB)return json({error:"Databáze není připojena."},503);
  try{
   if(request.method==="GET"){
+   await env.DB.batch([env.DB.prepare("DELETE FROM leads WHERE updated_at <= datetime('now','-365 days')"),env.DB.prepare("DELETE FROM partner_applications WHERE created_at <= datetime('now','-365 days')")]);
    const [leads,partners]=await Promise.all([env.DB.prepare("SELECT id,name,phone,email,place,category,description,status,created_at FROM leads ORDER BY id DESC LIMIT 100").all(),env.DB.prepare("SELECT id,company_name,contact_name,email,phone,trade,regions,note,status,created_at FROM partner_applications ORDER BY id DESC LIMIT 100").all()]);
    return json({leads:leads.results||[],partners:partners.results||[]});
   }
