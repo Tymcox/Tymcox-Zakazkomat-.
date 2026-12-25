@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: cs-CZ
+inheritance: true
+
+reviews:
+  profile: assertive
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  poem: false
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    base_branches:
+      - "^main$"
+  path_instructions:
+    - path: "functions/**"
+      instructions: |
+        Treat this as a Cloudflare Pages Functions application. Check every endpoint for
+        input validation, authentication and authorization, safe error handling, rate
+        limiting where appropriate, and correct use of Cloudflare D1 prepared statements.
+        Never expose secrets, ADMIN_TOKEN, personal data, or internal diagnostics.
+    - path: "migrations/**"
+      instructions: |
+        Review D1/SQLite migration safety, idempotency where appropriate, data preservation,
+        indexes, constraints, and compatibility with existing production data. Never
+        recommend destructive production migrations without an explicit backup and rollout plan.
+    - path: "*.html"
+      instructions: |
+        Check browser-side security, XSS prevention, safe handling of user-supplied content,
+        accessible forms, privacy disclosures, and that disabled intake flows remain disabled
+        until the required legal and operational launch checks are complete.
+    - path: "tests/**"
+      instructions: |
+        Check that tests cover authorization boundaries, invalid and expired tokens,
+        input validation, database errors, and critical user journeys. Avoid tests that
+        depend on production credentials or mutate production data.
+
+chat:
+  auto_reply: true
