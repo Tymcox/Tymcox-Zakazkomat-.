@@ -1,7 +1,7 @@
 name: Validate ZAKÁZKOMAT
 on:
   push:
-    branches: [main, 'test/**']
+    branches: [main, 'test/**', 'safety/**']
   pull_request:
   workflow_dispatch:
 jobs:
@@ -15,7 +15,9 @@ jobs:
       - name: Check Pages Functions syntax
         run: |
           find functions -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Run API validation tests\n        run: node --experimental-default-type=module --test tests/api-validation.test.js\n      - name: Check required project files
+      - name: Run API validation tests
+        run: node --experimental-default-type=module --test tests/api-validation.test.js
+      - name: Check required project files
         run: |
           test -s index.html
           test -s admin.html

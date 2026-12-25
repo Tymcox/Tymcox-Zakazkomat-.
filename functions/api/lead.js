@@ -1,6 +1,7 @@
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 const clean=(v,max)=>String(v??"").trim().slice(0,max);
 export async function onRequestPost({request,env}){
+ if(env.INTAKE_ENABLED!=="true")return json({error:"Příjem formulářů je dočasně pozastaven do dokončení právních a identifikačních údajů provozovatele."},503);
  if(!env.DB)return json({error:"Databáze zatím není připojena. Zkuste to prosím později."},503);
  let d;try{d=await request.json()}catch{return json({error:"Neplatný požadavek."},400)}
  if(clean(d.website,200))return json({ok:true});
