@@ -1,0 +1,19 @@
+{
+  "name": "ZAKÁZKOMAT",
+  "short_name": "Zakázkomat",
+  "description": "Propojujeme zákazníky s řemeslníky a montážními firmami.",
+  "lang": "cs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#081426",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
